@@ -1,0 +1,8 @@
+{
+  "article": "article.md",
+  "targets": {
+    "zhihu": {"title": "周末散步一小时，能发现什么？", "topics": ["散步", "城市生活"]},
+    "weixin": {"title": "沿河走到老桥", "summary": "周六早上，我换了一条回家的路。"},
+    "bilibili": {"title": "周末散步记录｜桥下的修车摊"}
+  }
+}

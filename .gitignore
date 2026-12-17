@@ -1,0 +1,7 @@
+node_modules/
+.env*
+*.local.json
+publish.json
+.article-publish/
+*.log
+.DS_Store

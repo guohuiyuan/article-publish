@@ -1,0 +1,4 @@
+interface:
+  display_name: "一稿多发"
+  short_description: "为多个图文平台准备文章、检查账号与配图、同步草稿并逐站核实发布结果"
+  default_prompt: "用 $article-publish 将这篇文章整理成多平台稿件，先预览各平台的标题、正文和配图，再按授权分发并核对回执。"

@@ -1,0 +1,22 @@
+{
+  "name": "article-publish",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "article": "node scripts/article.mjs"
+  },
+  "dependencies": {
+    "markdown-it": "15.1.0",
+    "markdown-it-footnote": "4.1.0",
+    "parse5": "8.1.1",
+    "sanitize-html": "2.19.0",
+    "ws": "8.23.3",
+    "yaml": "2.9.1"
+  }
+}
