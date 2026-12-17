@@ -100,7 +100,7 @@ function prepare(root, plan, platform, target, cache) {
     if (!cache.has(file)) {
       if (fs.statSync(file).size > 12 * 1024 ** 2) throw Error('单张图片超过 12 MiB')
       const data = fs.readFileSync(file)
-      cache.set(file, { data, mime: imageType(data), key: hash(data) })
+      cache.set(file, { filename: file, data, mime: imageType(data), key: hash(data) })
     }
     const asset = cache.get(file)
     assets.set(asset.key, asset)

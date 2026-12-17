@@ -55,7 +55,21 @@ node $cli plan publish.json
 - 文稿和封面路径相对配置，正文图片相对各自文稿。支持 PNG、JPEG、GIF、WebP，每张最多 12 MiB。同一站点内相同图片只传一次，跨平台各自上传。外链图片保留原地址，离线预览不会请求它们，平台可能自行转存。
 - 预览保留常用文章结构，过滤脚本和自定义样式。实际排版由平台编辑器决定。同步接口发送标题、HTML 正文和可选封面，摘要、话题和分类需在编辑页核对补填。
 
-## 连接浏览器
+## 使用麦田填写图文
+
+小红书、X、微信公众号和百家号可复用[麦田](https://github.com/CzzzzzzJ/mdldm-maitian)直连模式的专用浏览器。先在麦田登录并打开各站的编辑页，每站保留一个。小红书选择「上传图文」，X 使用首页发帖框。把实际账号名填入各站的 `account`，X 使用带 `@` 的用户名。
+
+```powershell
+$env:MAITIAN_HOME = Join-Path $HOME "maitian/mdldm-maitian"
+node $cli maitian publish.json --only xiaohongshu,x,weixin,baijiahao
+node $cli maitian publish.json --send --show
+```
+
+第一条命令检查指定的平台，配置中只需列出实际目标。第二条命令处理配置里的全部目标。`--send` 会上传本地配图并填写空白编辑器，可能触发平台自动保存。`--show` 在整批结束后仅展示一个就绪页，也可单独运行。支持 `withQuietTabs` 的麦田版本在冷启动时也能静默打开专用浏览器。旧版本建议先启动浏览器。
+
+`ready` 表示内容已回读，仍需检查封面、摘要和创作声明。命令不会点击最终发布。遇到 `open_editor` 请先打开对应编辑页，遇到 `check_receipt` 请核对已有回执。提交后按作品管理页的实际状态登记回执，避免通过其他渠道重复投递。
+
+## 使用 Wechatsync 连接浏览器
 
 1. 安装 [Wechatsync 扩展](https://www.wechatsync.com/#install)，在浏览器中登录目标平台。开启扩展的同步桥接，地址填 `ws://127.0.0.1:9527`，设置独立的随机 Token。使用支持主动 Token 握手的新版扩展。不要同时运行占用同一端口的 CLI 或 MCP 服务。
 2. 在运行脚本的进程环境中设置同一份 `WECHATSYNC_TOKEN`。不要写进稿件、仓库或对话。可选环境变量 `SYNC_WS_PORT` 应与扩展端口一致。PowerShell 7 中可以安全提示输入。

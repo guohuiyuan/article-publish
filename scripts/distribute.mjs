@@ -20,7 +20,7 @@ function cleanUrl(value) {
   try { url = new URL(value) } catch { return }
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return
   url.hash = ''
-  const allowed = new Set(['id', 'aid', 'articleId', 'postId', 'appmsgid', 't', 'action', 'type', 'lang', 'draftId'])
+  const allowed = new Set(['id', 'aid', 'articleId', 'article_id', 'postId', 'appmsgid', 't', 'action', 'type', 'lang', 'draftId'])
   for (const key of [...url.searchParams.keys()]) if (!allowed.has(key)) url.searchParams.delete(key)
   return url.href
 }

@@ -1,11 +1,19 @@
 ---
 name: article-publish
-description: 通过本机 Wechatsync 扩展给微信公众号、知乎、掘金、CSDN、B 站专栏等文字媒体分发 Markdown 或 HTML 文章。适用于一稿多发、多平台图文投稿、分平台改标题和配图、批量存草稿、核对账号、查重和回填发布链接。视频与互动游戏使用各自的发布流程。
+description: 通过麦田专用浏览器或本机 Wechatsync 扩展给微信公众号、知乎、掘金、CSDN、B 站专栏等文字媒体分发 Markdown 或 HTML 文章。适用于一稿多发、多平台图文投稿、分平台改标题和配图、批量存草稿、核对账号、查重和回填发布链接。视频与互动游戏使用各自的发布流程。
 ---
 
 # 一稿多发
 
 以下命令里的 `<cli>` 表示本 Skill 目录下的 `scripts/article.mjs` 绝对路径。在稿件目录工作，避免把真实稿件放进 Skill 仓库。首次安装见 [README](README.md)。
+
+## 麦田专用浏览器
+
+用户选择麦田时，优先复用专用浏览器和已有登录。只处理本次指定的平台，视频和图文单独列清单。图文常用 xiaohongshu、x、weixin、baijiahao，除非用户明确指定图文 B 站，否则不创建 B 站专栏。
+
+- 先核对账号和同名稿件。用麦田直连模式的 chrome.tabs.create({url,active:false}) 静默打开缺少的官方编辑页。已有编辑页则复用，不切前台。小红书先选上传图文。账号名写入 account，X 使用带 @ 的用户名。MAITIAN_HOME 可指定麦田仓库。
+- node <cli> maitian publish.json 可只读核对。已授权填写时加 --send，只填空白编辑页，不点击发布。命令支持 --only。核对正文插图、封面、摘要和 AI 声明，缺少的项目用麦田在后台补齐。已保存的草稿用 record 登记。不要同时通过扩展重复投递。
+- 收尾运行 node <cli> maitian publish.json --show，核对后只拉起一个就绪页，其他页留在同一浏览器中。结合视频任务时，视频用 hub run 的 --background 参数，全部处理完再集中展示一次。ready 仅指页面已填好，最终结果按作品管理或公开链接核实。
 
 ## 先准备文章
 

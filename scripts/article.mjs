@@ -8,6 +8,7 @@ import { accounts, sync, status, mark, recordBrowser } from './distribute.mjs'
 const usage = [
   'node scripts/article.mjs init <article.md|article.html> --platforms zhihu,juejin',
   'node scripts/article.mjs accounts',
+  'node scripts/article.mjs maitian <publish.json> [--only x,xiaohongshu,weixin,baijiahao] [--send] [--show]',
   'node scripts/article.mjs plan|status|sync <publish.json> [--only zhihu,juejin] [--send]',
   'node scripts/article.mjs mark <publish.json> <platform> <draft|submitted|published|absent> [url]',
   'node scripts/article.mjs record <publish.json> <platform> <draft|submitted|published> <url>'
@@ -16,13 +17,13 @@ const usage = [
 async function main() {
   const { values, positionals: [cmd, file, ...args] } = parseArgs({
     allowPositionals: true, options: {
-      platforms: {type: 'string'}, only: {type: 'string'}, send: {type: 'boolean'}, help: {type: 'boolean'}
+      platforms: {type: 'string'}, only: {type: 'string'}, send: {type: 'boolean'}, show: {type:'boolean'}, help: {type: 'boolean'}
     }
   })
   if (!cmd || values.help) return console.log(usage)
   const manual = ['record','mark'].includes(cmd)
-  if ((cmd !== 'sync' && values.send) || (cmd !== 'init' && values.platforms !== undefined) ||
-      (values.only !== undefined && !['plan','sync','status'].includes(cmd)) ||
+  if ((cmd !== 'maitian' && values.show) || (!['sync','maitian'].includes(cmd) && values.send) || (cmd !== 'init' && values.platforms !== undefined) ||
+      (values.only !== undefined && !['plan','sync','status','maitian'].includes(cmd)) ||
       (!manual && args.length)) throw Error(usage)
   if (cmd === 'accounts' && !file) return withExtension(accounts)
   if (!file) throw Error(usage)
@@ -37,9 +38,15 @@ async function main() {
     fs.writeFileSync(filename, JSON.stringify(plan, null, 2) + '\n', { flag: 'wx' })
     return { filename }
   }
-  if (!manual && !['plan','sync','status'].includes(cmd)) throw Error(usage)
+  if (!manual && !['plan','sync','status','maitian'].includes(cmd)) throw Error(usage)
   if (manual && (args.length !== (args[1] === 'absent' ? 2 : 3) || args[0].includes(','))) throw Error(usage)
   const { root, jobs } = readPlan(file, manual ? args[0] : values.only)
+  if (cmd === 'maitian') {
+    const {maitian} = await import('./maitian.mjs')
+    const results = await maitian({root,jobs},values)
+    if (results.some(r=>r.state!=='ready')) process.exitCode=2
+    return results
+  }
   if (cmd === 'record') return recordBrowser(root, jobs[0], args[1], args[2])
   if (cmd === 'mark') return mark(root, jobs[0], args[1], args[2])
   if (cmd === 'status') return jobs.map(job => status(root, job))
